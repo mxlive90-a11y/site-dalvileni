@@ -3,535 +3,905 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pro Cabos Elétricos | Loja Oficial</title>
+  <title>Dalvileni Casa & Enxoval | Cama, Mesa, Banho e Utilidades</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display para toque feminino sofisticado -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome para ícones limpos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            roseSoft: '#FFF5F7',
+            roseBlush: '#FCE4EC',
+            roseTea: '#F48FB1',
+            roseDeep: '#C2185B',
+            wineDark: '#6A1B4D',
+            goldSoft: '#D4AF37',
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    /* Esconde barra de rolagem horizontal mantendo funcionalidade */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
-    body {
-      background-color: #ffffff;
-      color: #111111;
+    /* Suavização nos cards e bolinhas de departamento */
+    .dept-circle {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-
-    /* Cabeçalho Principal (Banner / Topo) */
-    header {
-      background-color: #ffffff;
-      border-bottom: 1px solid #e5e5e5;
-      padding: 16px 32px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    .dept-item:hover .dept-circle {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 10px 20px -5px rgba(194, 24, 91, 0.25);
     }
-
-    .header-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    /* Logo Pro Cabos Elétricos */
-    .logo {
-      display: flex;
-      flex-direction: column;
-      line-height: 1;
-      text-decoration: none;
-      color: #000000;
-    }
-
-    .logo-main {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -1px;
-      text-transform: uppercase;
-    }
-
-    .logo-sub {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    /* Barra de Busca estilo Marketplace */
-    .search-bar {
-      flex: 1;
-      max-width: 650px;
-      display: flex;
-      border: 2px solid #000000;
-      border-radius: 999px;
-      overflow: hidden;
-      background: #fff;
-    }
-
-    .search-bar input {
-      flex: 1;
-      border: none;
-      padding: 10px 20px;
-      font-size: 14px;
-      outline: none;
-      color: #111;
-    }
-
-    .search-bar button {
-      background-color: #000000;
-      color: #ffffff;
-      border: none;
-      padding: 0 24px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 14px;
-      transition: background 0.2s;
-    }
-
-    .search-bar button:hover {
-      background-color: #333333;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    /* Layout Principal: Vitrine + Carrinho Lateral */
-    .main-layout {
-      max-width: 1400px;
-      margin: 24px auto;
-      padding: 0 32px;
-      display: grid;
-      grid-template-columns: 1fr 300px;
-      gap: 28px;
-      align-items: start;
-    }
-
-    /* Abas de Filtro */
-    .tabs {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .tab-btn {
-      padding: 8px 18px;
-      border-radius: 8px;
-      border: 1px solid #d4d4d4;
-      background: #ffffff;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .tab-btn.active {
-      border: 2px solid #000000;
-      background: #f5f5f5;
-    }
-
-    /* Grade de Produtos */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
     .product-card {
-      border: 1px solid #ececec;
-      border-radius: 12px;
-      padding: 12px;
-      background: #ffffff;
-      transition: box-shadow 0.2s, transform 0.2s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
-
     .product-card:hover {
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-      transform: translateY(-2px);
-    }
-
-    .product-img-box {
-      position: relative;
-      width: 100%;
-      height: 180px;
-      background: #f7f7f7;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-
-    .product-img-box img {
-      max-width: 85%;
-      max-height: 85%;
-      object-fit: contain;
-    }
-
-    /* Botão + redondo no canto da foto */
-    .add-btn {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 1px solid #dcdcdc;
-      font-size: 22px;
-      font-weight: 600;
-      color: #000000;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .add-btn:hover {
-      background: #000000;
-      color: #ffffff;
-    }
-
-    .product-title {
-      font-size: 14px;
-      font-weight: 500;
-      color: #222;
-      margin-bottom: 6px;
-      line-height: 1.3;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: #000000;
-      background: #efefef;
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin-bottom: 6px;
-    }
-
-    .meta {
-      font-size: 12px;
-      color: #666;
-      margin-bottom: 6px;
-    }
-
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .price {
-      font-size: 18px;
-      font-weight: 800;
-      color: #000000;
-    }
-
-    .old-price {
-      font-size: 12px;
-      color: #999;
-      text-decoration: line-through;
-    }
-
-    /* Painel Lateral do Carrinho / Orçamento */
-    .cart-panel {
-      border: 1px solid #e5e5e5;
-      border-radius: 12px;
-      padding: 20px;
-      background: #fafafa;
-      position: sticky;
-      top: 90px;
-    }
-
-    .cart-btn-main {
-      width: 100%;
-      padding: 14px;
-      border-radius: 999px;
-      border: none;
-      background: #000000;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 16px;
-      transition: opacity 0.2s;
-    }
-
-    .cart-btn-main:disabled {
-      background: #888888;
-      cursor: not-allowed;
-    }
-
-    .cart-items {
-      list-style: none;
-      margin-top: 12px;
-      max-height: 280px;
-      overflow-y: auto;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      padding: 8px 0;
-      border-bottom: 1px solid #e5e5e5;
-      gap: 8px;
-    }
-
-    .remove-item {
-      background: none;
-      border: none;
-      color: #888;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .empty-cart {
-      text-align: center;
-      color: #666;
-      font-size: 13px;
-      padding: 24px 0;
-    }
-
-    @media (max-width: 900px) {
-      .main-layout {
-        grid-template-columns: 1fr;
-      }
-      .cart-panel {
-        position: static;
-      }
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(106, 27, 77, 0.14);
     }
   </style>
 </head>
-<body>
+<body class="bg-roseSoft text-stone-800 font-sans antialiased selection:bg-roseBlush selection:text-wineDark">
 
-  <!-- BANNER PRINCIPAL / CABEÇALHO -->
-  <header>
-    <div class="header-container">
-      <a href="#" class="logo">
-        <span class="logo-main">PRO CABOS</span>
-        <span class="logo-sub">ELÉTRICOS</span>
-      </a>
+  <!-- Barra Superior Promocional Fina -->
+  <div class="bg-wineDark text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+    <span>✨ Frete Grátis nas compras acima de R$ 199 • Parcele em até 6x sem juros no cartão ✨</span>
+  </div>
 
-      <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="Buscar cabo flexível, paralelo, PP, extensão..." onkeyup="filterProducts()" />
-        <button onclick="filterProducts()">Buscar</button>
-      </div>
+  <!-- CABEÇALHO PRINCIPAL (Estilo Varejista adaptado ao feminino) -->
+  <header class="bg-white shadow-sm sticky top-0 z-40 border-b border-roseBlush">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3 md:gap-6">
+        
+        <!-- Logo Dalvileni -->
+        <a href="#" onclick="filtrarDepartamento('Todos'); return false;" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-roseDeep to-roseTea flex items-center justify-center text-white shadow-sm">
+            <i class="fa-solid fa-heart text-lg"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="font-serif text-xl sm:text-2xl font-bold text-wineDark tracking-tight block">Dalvileni</span>
+            <span class="text-[11px] uppercase tracking-widest text-roseDeep font-semibold block -mt-0.5">Casa & Enxoval</span>
+          </div>
+        </a>
 
-      <div class="header-actions">
-        <span>Atacado e Varejo</span>
-        <span>São Paulo - SP</span>
+        <!-- Barra de Busca Central -->
+        <div class="order-3 md:order-2 w-full md:flex-1 md:max-w-xl">
+          <div class="relative flex items-center">
+            <input
+              type="text"
+              id="searchInput"
+              oninput="aplicarFiltros()"
+              placeholder="O que você está procurando para sua casa hoje?"
+              class="w-full bg-roseSoft/70 border border-roseBlush focus:border-roseDeep focus:bg-white rounded-full py-2.5 pl-5 pr-12 text-sm text-stone-700 placeholder-stone-400 outline-none transition"
+            />
+            <button
+              onclick="aplicarFiltros()"
+              aria-label="Buscar"
+              class="absolute right-1.5 w-9 h-9 rounded-full bg-roseDeep hover:bg-wineDark text-white flex items-center justify-center transition"
+            >
+              <i class="fa-solid fa-magnifying-glass text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ações à Direita: CEP, Favoritos e Sacola -->
+        <div class="order-2 md:order-3 flex items-center gap-2 sm:gap-4">
+          <!-- Botão CEP -->
+          <button
+            onclick="abrirModalCep()"
+            class="hidden lg:flex items-center gap-2 text-left px-3 py-1.5 rounded-xl hover:bg-roseSoft transition text-xs text-stone-600"
+          >
+            <i class="fa-solid fa-location-dot text-roseDeep text-base"></i>
+            <div>
+              <span class="block text-[11px] text-stone-400">Entrega para</span>
+              <span id="cepTexto" class="font-semibold text-wineDark">Informe seu CEP</span>
+            </div>
+          </button>
+
+          <!-- Favoritos -->
+          <button
+            onclick="filtrarFavoritos()"
+            id="btnFavoritosHeader"
+            class="relative p-2.5 rounded-full hover:bg-roseSoft text-wineDark transition"
+            title="Meus Favoritos"
+          >
+            <i class="fa-regular fa-heart text-xl"></i>
+            <span id="favCount" class="hidden absolute -top-0.5 -right-0.5 bg-roseTea text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Sacola / Carrinho -->
+          <button
+            onclick="abrirSacola()"
+            class="flex items-center gap-2 bg-roseBlush/60 hover:bg-roseBlush text-wineDark px-3.5 py-2 rounded-full font-semibold text-sm transition"
+          >
+            <div class="relative">
+              <i class="fa-solid fa-bag-shopping text-lg text-roseDeep"></i>
+              <span id="cartCount" class="absolute -top-2 -right-2.5 bg-wineDark text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+            </div>
+            <span class="hidden sm:inline">Sacola</span>
+          </button>
+        </div>
+
       </div>
     </div>
+
+    <!-- Barra Rápida de Links de Departamentos (Desktop) -->
+    <nav class="hidden md:block border-t border-roseBlush/60 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between text-xs font-medium text-stone-600 py-2">
+        <div class="flex items-center gap-6">
+          <button onclick="filtrarDepartamento('Todos')" class="flex items-center gap-1.5 text-wineDark font-semibold hover:text-roseDeep transition">
+            <i class="fa-solid fa-bars"></i> Todos os Departamentos
+          </button>
+          <button onclick="filtrarDepartamento('Cama')" class="hover:text-roseDeep transition">Cama</button>
+          <button onclick="filtrarDepartamento('Mesa')" class="hover:text-roseDeep transition">Mesa Posta</button>
+          <button onclick="filtrarDepartamento('Banho')" class="hover:text-roseDeep transition">Banho</button>
+          <button onclick="filtrarDepartamento('Utilidades')" class="hover:text-roseDeep transition">Utilidades</button>
+          <button onclick="filtrarDepartamento('Cozinha')" class="hover:text-roseDeep transition">Cozinha</button>
+          <button onclick="filtrarDepartamento('Decoração')" class="hover:text-roseDeep transition">Decoração</button>
+          <button onclick="filtrarDepartamento('Ofertas')" class="bg-roseDeep text-white px-2.5 py-0.5 rounded-full font-semibold hover:bg-wineDark transition">
+            Cupom & Ofertas
+          </button>
+        </div>
+        <span class="text-roseDeep font-semibold">Atendimento Personalizado via WhatsApp</span>
+      </div>
+    </nav>
   </header>
 
-  <!-- CONTEÚDO PRINCIPAL -->
-  <div class="main-layout">
-    <main>
-      <div class="tabs">
-        <button class="tab-btn active" onclick="setTab('all', this)">Todos os Produtos</button>
-        <button class="tab-btn" onclick="setTab('top', this)">Mais Vendidos</button>
-      </div>
-
-      <div class="products-grid" id="productsGrid"></div>
-    </main>
-
-    <!-- CARRINHO / PEDIDO WHATSAPP -->
-    <aside class="cart-panel">
-      <button class="cart-btn-main" id="checkoutBtn" disabled onclick="sendWhatsApp()">
-        Finalizar Pedido R$ 0,00
+  <!-- FAIXA DE DEPARTAMENTOS EM BOLINHAS (Inspirado no layout solicitado, em tons de rosa) -->
+  <section aria-label="Departamentos" class="bg-gradient-to-r from-[#D81B60] via-[#EC407A] to-[#F06292] py-6 sm:py-8 shadow-inner relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      
+      <!-- Seta Esquerda -->
+      <button
+        onclick="rolarDepartamentos(-260)"
+        aria-label="Anterior"
+        class="hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-wineDark shadow-md items-center justify-center transition"
+      >
+        <i class="fa-solid fa-chevron-left text-sm"></i>
       </button>
-      <p style="font-size: 12px; color: #444; text-align: center;">
-        Monte seu orçamento e envie direto para o WhatsApp
-      </p>
-      <div id="cartContainer">
-        <div class="empty-cart">Carrinho vazio? Adicione os cabos ao lado.</div>
+
+      <!-- Lista Horizontal de Círculos -->
+      <div id="deptScroll" class="flex items-center justify-start lg:justify-between gap-5 sm:gap-6 overflow-x-auto no-scrollbar py-2 px-2 sm:px-8 scroll-smooth">
+        
+        <!-- Item 1: Cama -->
+        <button onclick="filtrarDepartamento('Cama')" data-dept="Cama" class="dept-item flex flex-col items-center shrink-0 group focus:outline-none">
+          <div class="dept-circle w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white p-1.5 border-4 border-roseBlush/80 shadow-md overflow-hidden flex items-center justify-center">
+            <img src="https://placehold.co/200x200/FCE4EC/6A1B4D?text=Cama" alt="Cama" class="w-full h-full object-cover rounded-full" />
+          </div>
+          <span class="mt-2 text-xs sm:text-sm font-semibold text-white drop-shadow-sm group-hover:underline">Cama</span>
+        </button>
+
+        <!-- Item 2: Mesa -->
+        <button onclick="filtrarDepartamento('Mesa')" data-dept="Mesa" class="dept-item flex flex-col items-center shrink-0 group focus:outline-none">
+          <div class="dept-circle w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white p-1.5 border-4 border-roseBlush/80 shadow-md overflow-hidden flex items-center justify-center">
+            <img src="https://placehold.co/200x200/FFF0F5/C2185B?text=Mesa" alt="Mesa" class="w-full h-full object-cover rounded-full" />
+          </div>
+          <span class="mt-2 text-xs sm:text-sm font-semibold text-white drop-shadow-sm group-hover:underline">Mesa</span>
+        </button>
+
+        <!-- Item 3: Banho -->
+        <button onclick="filtrarDepartamento('Banho')" data-dept="Banho" class="dept-item flex flex-col items-center shrink-0 group focus:outline-none">
+          <div class="dept-circle w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white p-1.5 border-4 border-roseBlush/80 shadow-md overflow-hidden flex items-center justify-center">
+            <img src="https://placehold.co/200x200/F8BBD0/6A1B4D?text=Banho" alt="Banho" class="w-full h-full object-cover rounded-full" />
+          </div>
+          <span class="mt-2 text-xs sm:text-sm font-semibold text-white drop-shadow-sm group-hover:underline">Banho</span>
+        </button>
+
+        <!-- Item 4: Utilidades -->
+        <button onclick="filtrarDepartamento('Utilidades')" data-dept="Utilidades" class="dept-item flex flex-col items-center shrink-0 group focus:outline-none">
+          <div class="dept-circle w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white p-1.5 border-4 border-roseBlush/80 shadow-md overflow-hidden flex items-center justify-center">
+            <img src="https://placehold.co/200x200/FCE4EC/880E4F?text=Utilidades" alt="Utilidades" class="w-full h-full object-cover rounded-full" />
+          </div>
+          <span class="mt-2 text-xs sm:text-sm font-semibold text-white drop-shadow-sm group-hover:underline">Utilidades</span>
+        </button>
+
+        <!-- Item 5: Cozinha -->
+        <button onclick="filtrarDepartamento('Cozinha')" data-dept="Cozinha" class="dept-item flex flex-col items-center shrink-0 group focus:outline-none">
+          <div class="dept-circle w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white p-1.5 border-4 border-roseBlush/80 shadow-md overflow-hidden flex items-center justify-center">
+            <img src="https://placehold.co/200x200/FFF5F7/AD1457?text=Cozinha" alt="Cozinha" class="w-full h-full object-cover rounded-full" />
+          </div>
+          <span class="mt-2 text-xs sm:text-sm font-semibold text-white drop-shadow-sm group-hover:underline">Cozinha</span>
+        </button>
+
+        <!-- Item 6: Decoração -->
+        <button onclick="filtrarDepartamento('Decoração')" data-dept="Decoração" class="dept-item flex flex-col items-center shrink-0 group focus:outline-none">
+          <div class="dept-circle w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white p-1.5 border-4 border-roseBlush/80 shadow-md overflow-hidden flex items-center justify-center">
+            <img src="https://placehold.co/200x200/F8BBD0/6A1B4D?text=Decoracao" alt="Decoração" class="w-full h-full object-cover rounded-full" />
+          </div>
+          <span class="mt-2 text-xs sm:text-sm font-semibold text-white drop-shadow-sm group-hover:underline">Decoração</span>
+        </button>
+
+        <!-- Item 7: Organizadores -->
+        <button onclick="filtrarDepartamento('Organizadores')" data-dept="Organizadores" class="dept-item flex flex-col items-center shrink-0 group focus:outline-none">
+          <div class="dept-circle w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white p-1.5 border-4 border-roseBlush/80 shadow-md overflow-hidden flex items-center justify-center">
+            <img src="https://placehold.co/200x200/FCE4EC/C2185B?text=Organizar" alt="Organizadores" class="w-full h-full object-cover rounded-full" />
+          </div>
+          <span class="mt-2 text-xs sm:text-sm font-semibold text-white drop-shadow-sm group-hover:underline">Organizadores</span>
+        </button>
+
+        <!-- Item 8: Ofertas -->
+        <button onclick="filtrarDepartamento('Ofertas')" data-dept="Ofertas" class="dept-item flex flex-col items-center shrink-0 group focus:outline-none">
+          <div class="dept-circle w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white p-1.5 border-4 border-amber-200 shadow-md overflow-hidden flex items-center justify-center">
+            <img src="https://placehold.co/200x200/FFF8E1/C2185B?text=%25+Ofertas" alt="Ofertas" class="w-full h-full object-cover rounded-full" />
+          </div>
+          <span class="mt-2 text-xs sm:text-sm font-semibold text-white drop-shadow-sm group-hover:underline">Ofertas</span>
+        </button>
+
       </div>
-    </aside>
+
+      <!-- Seta Direita -->
+      <button
+        onclick="rolarDepartamentos(260)"
+        aria-label="Próximo"
+        class="hidden sm:flex absolute right-2 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-wineDark shadow-md items-center justify-center transition"
+      >
+        <i class="fa-solid fa-chevron-right text-sm"></i>
+      </button>
+
+      <!-- Faixa Banner Horizontal Interna (estilo faixa destaque logo abaixo das bolinhas) -->
+      <div class="mt-5 bg-white/95 rounded-2xl px-5 py-3.5 shadow-md flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3 text-center sm:text-left">
+          <span class="bg-roseDeep text-white text-xs font-bold uppercase px-3 py-1 rounded-full shrink-0">Semana do Lar</span>
+          <p class="text-sm sm:text-base font-bold text-wineDark">
+            Renove seu enxoval com até <span class="text-roseDeep text-lg">35% OFF</span> + Brinde especial!
+          </p>
+        </div>
+        <button
+          onclick="filtrarDepartamento('Ofertas')"
+          class="bg-wineDark hover:bg-roseDeep text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition shrink-0"
+        >
+          Ver Ofertas <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BANNER PRINCIPAL DESTAQUE -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+    <div class="rounded-3xl bg-gradient-to-r from-roseBlush via-[#FADADD] to-roseSoft border border-roseTea/30 p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+      <div class="max-w-xl text-center md:text-left">
+        <span class="inline-block bg-white text-roseDeep text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 shadow-xs">
+          Coleção Delicadeza & Conforto
+        </span>
+        <h1 class="font-serif text-2xl sm:text-4xl font-bold text-wineDark leading-tight">
+          Sua casa ainda mais acolhedora e charmosa
+        </h1>
+        <p class="text-stone-600 text-sm sm:text-base mt-3">
+          Jogos de cama macios, toalhas fio penteado, mesa posta encantadora e utilidades práticas para o seu dia a dia.
+        </p>
+        <div class="mt-5 flex flex-wrap items-center justify-center md:justify-start gap-3">
+          <button
+            onclick="filtrarDepartamento('Todos')"
+            class="bg-roseDeep hover:bg-wineDark text-white font-semibold px-6 py-3 rounded-full text-sm shadow-md transition"
+          >
+            Explorar Vitrine
+          </button>
+          <a
+            href="https://wa.me/5511999999999?text=Olá!%20Vim%20pelo%20site%20Dalvileni%20Casa%20e%20gostaria%20de%20ver%20as%20novidades."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-white hover:bg-roseSoft text-wineDark border border-roseTea/40 font-semibold px-5 py-3 rounded-full text-sm transition flex items-center gap-2"
+          >
+            <i class="fa-brands fa-whatsapp text-emerald-600 text-lg"></i> Falar com Consultora
+          </a>
+        </div>
+      </div>
+
+      <!-- Destaque Visual Ilustrativo -->
+      <div class="w-full md:w-80 lg:w-96 shrink-0">
+        <div class="rounded-2xl overflow-hidden shadow-md border-4 border-white bg-white">
+          <img
+            src="https://placehold.co/600x400/FCE4EC/6A1B4D?text=Enxoval+%26+Casa+Dalvileni"
+            alt="Vitrine Dalvileni Casa"
+            class="w-full h-48 sm:h-56 object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DA VITRINE DE PRODUTOS -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    
+    <!-- Cabeçalho da Vitrine + Filtro Ativo -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+      <div>
+        <h2 id="vitrineTitulo" class="font-serif text-2xl font-bold text-wineDark">Destaques da Vitrine</h2>
+        <p id="vitrineSubtitulo" class="text-xs sm:text-sm text-stone-500">Mostrando todos os produtos selecionados para você</p>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="filtroBadge" class="hidden items-center gap-2 bg-roseBlush text-wineDark text-xs font-semibold px-3 py-1.5 rounded-full">
+          Departamento: <strong id="filtroNome">Todos</strong>
+          <button onclick="filtrarDepartamento('Todos')" class="hover:text-roseDeep ml-1" title="Limpar filtro">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </span>
+
+        <select
+          id="sortSelect"
+          onchange="aplicarFiltros()"
+          class="bg-white border border-roseBlush rounded-full px-4 py-2 text-xs sm:text-sm text-stone-700 outline-none focus:border-roseDeep"
+        >
+          <option value="destaque">Ordenar: Mais Relevantes</option>
+          <option value="menor">Menor Preço</option>
+          <option value="maior">Maior Preço</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Grade Responsiva de Produtos -->
+    <div id="produtosGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+      <!-- Cards renderizados dinamicamente via JS -->
+    </div>
+
+    <!-- Mensagem caso nenhum produto seja encontrado -->
+    <div id="emptyState" class="hidden text-center py-14 bg-white rounded-3xl border border-roseBlush mt-4">
+      <div class="w-16 h-16 rounded-full bg-roseSoft text-roseDeep flex items-center justify-center mx-auto mb-3 text-2xl">
+        <i class="fa-regular fa-face-smile"></i>
+      </div>
+      <h3 class="font-serif text-xl font-bold text-wineDark">Nenhum item encontrado</h3>
+      <p class="text-sm text-stone-500 mt-1">Tente buscar por outro termo ou veja toda a nossa vitrine.</p>
+      <button
+        onclick="filtrarDepartamento('Todos'); document.getElementById('searchInput').value=''; aplicarFiltros();"
+        class="mt-4 bg-roseDeep text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-wineDark transition"
+      >
+        Ver todos os produtos
+      </button>
+    </div>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-white border-t border-roseBlush mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm text-stone-600">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-8 h-8 rounded-full bg-roseDeep text-white flex items-center justify-center">
+            <i class="fa-solid fa-heart text-sm"></i>
+          </div>
+          <span class="font-serif text-xl font-bold text-wineDark">Dalvileni Casa & Enxoval</span>
+        </div>
+        <p class="text-xs leading-relaxed text-stone-500">
+          Especialistas em deixar cada cantinho do seu lar mais bonito, confortável e funcional. Atendimento carinhoso e entrega rápida.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-wineDark mb-3">Departamentos</h4>
+        <ul class="space-y-1.5 text-xs">
+          <li><button onclick="filtrarDepartamento('Cama')" class="hover:text-roseDeep">Cama & Edredons</button></li>
+          <li><button onclick="filtrarDepartamento('Mesa')" class="hover:text-roseDeep">Mesa Posta & Toalhas</button></li>
+          <li><button onclick="filtrarDepartamento('Banho')" class="hover:text-roseDeep">Banho & Roupões</button></li>
+          <li><button onclick="filtrarDepartamento('Utilidades')" class="hover:text-roseDeep">Utilidades & Organização</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-wineDark mb-3">Formas de Pagamento</h4>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="bg-roseSoft border border-roseBlush px-3 py-1.5 rounded-lg font-medium text-wineDark">Pix com 5% OFF</span>
+          <span class="bg-roseSoft border border-roseBlush px-3 py-1.5 rounded-lg font-medium text-wineDark">Cartão até 6x</span>
+          <span class="bg-roseSoft border border-roseBlush px-3 py-1.5 rounded-lg font-medium text-wineDark">Boleto</span>
+        </div>
+      </div>
+    </div>
+    <div class="bg-roseSoft text-center py-3 text-xs text-stone-500 border-t border-roseBlush/60">
+      © 2026 Dalvileni Casa & Enxoval — Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <!-- MODAL SACOLA / CARRINHO -->
+  <div id="sacolaModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-roseBlush flex items-center justify-between bg-roseSoft">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-roseDeep text-lg"></i>
+          <h3 class="font-serif text-lg font-bold text-wineDark">Minha Sacola</h3>
+        </div>
+        <button onclick="fecharSacola()" class="w-8 h-8 rounded-full hover:bg-roseBlush text-stone-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="sacolaLista" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Itens da sacola -->
+      </div>
+
+      <div class="p-5 border-t border-roseBlush bg-roseSoft/60">
+        <div class="flex items-center justify-between text-sm mb-3">
+          <span class="text-stone-600 font-medium">Total estimado:</span>
+          <span id="sacolaTotal" class="text-xl font-bold text-wineDark">R$ 0,00</span>
+        </div>
+        <button
+          onclick="finalizarWhatsApp()"
+          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-full shadow-md transition flex items-center justify-center gap-2 text-sm"
+        >
+          <i class="fa-brands fa-whatsapp text-lg"></i> Finalizar Pedido pelo WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CEP -->
+  <div id="cepModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-roseBlush">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-serif text-lg font-bold text-wineDark">Calcular Entrega</h3>
+        <button onclick="fecharModalCep()" class="text-stone-400 hover:text-stone-700">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="text-xs text-stone-500 mb-4">Digite seu CEP para verificar disponibilidade de entrega rápida na sua região.</p>
+      <input
+        type="text"
+        id="cepInput"
+        maxlength="9"
+        placeholder="00000-000"
+        class="w-full border border-roseBlush focus:border-roseDeep rounded-full px-4 py-2.5 text-sm outline-none mb-3"
+      />
+      <button
+        onclick="salvarCep()"
+        class="w-full bg-roseDeep hover:bg-wineDark text-white font-semibold py-2.5 rounded-full text-sm transition"
+      >
+        Confirmar CEP
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICAÇÃO (Substitui alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-wineDark text-white text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-roseTea"></i>
+    <span id="toastMsg">Produto adicionado à sacola!</span>
   </div>
 
   <script>
-    // Catálogo de exemplo (edite nomes, preços e imagens aqui)
-    const products = [
+    // Catálogo de Produtos (Cama, Mesa, Banho e Utilidades)
+    const produtos = [
       {
         id: 1,
-        name: "Cabo Flexível 2,5mm Rolo 100 Metros - Preto",
-        price: 149.90,
-        oldPrice: 189.90,
-        sold: "+500 vendidos",
-        rating: "5.0",
-        top: true,
-        badge: "Envio Rápido SP"
+        nome: "Jogo de Lençol Queen 400 Fios Rosé",
+        departamento: "Cama",
+        oferta: true,
+        desconto: "25% OFF",
+        precoAntigo: 239.90,
+        preco: 179.90,
+        parcelas: "6x de R$ 29,98 sem juros",
+        imagem: "https://placehold.co/400x400/FCE4EC/6A1B4D?text=Jogo+de+Lencol+Rose"
       },
       {
         id: 2,
-        name: "Cabo Flexível 4,0mm Rolo 100 Metros - Azul",
-        price: 229.90,
-        oldPrice: 279.90,
-        sold: "+320 vendidos",
-        rating: "4.9",
-        top: true,
-        badge: "Certificado INMETRO"
+        nome: "Kit 4 Toalhas de Banho Gigante Fio Penteado",
+        departamento: "Banho",
+        oferta: true,
+        desconto: "30% OFF",
+        precoAntigo: 199.90,
+        preco: 139.90,
+        parcelas: "4x de R$ 34,97 sem juros",
+        imagem: "https://placehold.co/400x400/F8BBD0/6A1B4D?text=Kit+Toalhas+Banho"
       },
       {
         id: 3,
-        name: "Cabo PP 2x1,5mm Rolo 100 Metros - Preto",
-        price: 289.00,
-        oldPrice: 340.00,
-        sold: "+210 vendidos",
-        rating: "4.9",
-        top: false,
-        badge: "Alta Resistência"
+        nome: "Aparelho de Jantar 20 Peças Porcelana Floral",
+        departamento: "Mesa",
+        oferta: true,
+        desconto: "20% OFF",
+        precoAntigo: 349.90,
+        preco: 279.90,
+        parcelas: "6x de R$ 46,65 sem juros",
+        imagem: "https://placehold.co/400x400/FFF0F5/C2185B?text=Aparelho+de+Jantar"
       },
       {
         id: 4,
-        name: "Cabo Paralelo 2x1,5mm Rolo 100 Metros - Branco",
-        price: 135.00,
-        oldPrice: 165.00,
-        sold: "+410 vendidos",
-        rating: "4.8",
-        top: true,
-        badge: "Pronta Entrega"
+        nome: "Kit 6 Potes Herméticos Empilháveis Tampa Rosé",
+        departamento: "Utilidades",
+        oferta: false,
+        desconto: "15% OFF",
+        precoAntigo: 109.90,
+        preco: 89.90,
+        parcelas: "3x de R$ 29,96 sem juros",
+        imagem: "https://placehold.co/400x400/FCE4EC/880E4F?text=Potes+Hermeticos"
       },
       {
         id: 5,
-        name: "Cabo Flexível 6,0mm Rolo 100 Metros - Preto",
-        price: 349.90,
-        oldPrice: 410.00,
-        sold: "+180 vendidos",
-        rating: "5.0",
-        top: false,
-        badge: "Linha Pesada"
+        nome: "Cobre-Leito Matelassê Casal Dupla Face",
+        departamento: "Cama",
+        oferta: false,
+        desconto: "18% OFF",
+        precoAntigo: 189.90,
+        preco: 154.90,
+        parcelas: "5x de R$ 30,98 sem juros",
+        imagem: "https://placehold.co/400x400/F8BBD0/880E4F?text=Cobre+Leito+Casal"
       },
       {
         id: 6,
-        name: "Extensão Elétrica Reforçada 10A - 10 Metros",
-        price: 49.90,
-        oldPrice: 69.90,
-        sold: "+600 vendidos",
-        rating: "4.9",
-        top: true,
-        badge: "Mais Vendido"
+        nome: "Jogo Americano 6 Lugares Linho com Renda",
+        departamento: "Mesa",
+        oferta: false,
+        desconto: "10% OFF",
+        precoAntigo: 99.90,
+        preco: 89.90,
+        parcelas: "3x de R$ 29,96 sem juros",
+        imagem: "https://placehold.co/400x400/FFF5F7/AD1457?text=Jogo+Americano"
+      },
+      {
+        id: 7,
+        nome: "Conjunto Utensílios de Silicone 12 Peças Rosa",
+        departamento: "Cozinha",
+        oferta: true,
+        desconto: "28% OFF",
+        precoAntigo: 139.90,
+        preco: 99.90,
+        parcelas: "3x de R$ 33,30 sem juros",
+        imagem: "https://placehold.co/400x400/FCE4EC/C2185B?text=Utensilios+Silicone"
+      },
+      {
+        id: 8,
+        nome: "Kit 3 Cestos Organizadores Trançados",
+        departamento: "Organizadores",
+        oferta: false,
+        desconto: "12% OFF",
+        precoAntigo: 84.90,
+        preco: 74.90,
+        parcelas: "2x de R$ 37,45 sem juros",
+        imagem: "https://placehold.co/400x400/F8BBD0/6A1B4D?text=Cestos+Organizadores"
+      },
+      {
+        id: 9,
+        nome: "Roupão Microfibra Aveludado Toque Macio",
+        departamento: "Banho",
+        oferta: false,
+        desconto: "15% OFF",
+        precoAntigo: 149.90,
+        preco: 126.90,
+        parcelas: "4x de R$ 31,72 sem juros",
+        imagem: "https://placehold.co/400x400/FFF0F5/6A1B4D?text=Roupao+Microfibra"
+      },
+      {
+        id: 10,
+        nome: "Kit 2 Capas de Almofada Veludo Rosé e Dourado",
+        departamento: "Decoração",
+        oferta: true,
+        desconto: "22% OFF",
+        precoAntigo: 79.90,
+        preco: 61.90,
+        parcelas: "2x de R$ 30,95 sem juros",
+        imagem: "https://placehold.co/400x400/FCE4EC/AD1457?text=Capas+Almofada"
+      },
+      {
+        id: 11,
+        nome: "Garrafa Térmica Nórdica Cabo Madeira 1L",
+        departamento: "Utilidades",
+        oferta: true,
+        desconto: "20% OFF",
+        precoAntigo: 129.90,
+        preco: 103.90,
+        parcelas: "3x de R$ 34,63 sem juros",
+        imagem: "https://placehold.co/400x400/FFF5F7/880E4F?text=Garrafa+Termica"
+      },
+      {
+        id: 12,
+        nome: "Difusor de Aromas Flor de Cerejeira 250ml",
+        departamento: "Decoração",
+        oferta: false,
+        desconto: "10% OFF",
+        precoAntigo: 69.90,
+        preco: 62.90,
+        parcelas: "2x de R$ 31,45 sem juros",
+        imagem: "https://placehold.co/400x400/F8BBD0/C2185B?text=Difusor+Aromas"
       }
     ];
 
-    let cart = [];
-    let currentTab = 'all';
+    let departamentoAtual = 'Todos';
+    let somenteFavoritos = false;
+    let favoritos = [];
+    let sacola = [];
 
-    function formatBRL(val) {
-      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    function formatarMoeda(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    function renderProducts() {
-      const grid = document.getElementById('productsGrid');
-      const query = document.getElementById('searchInput').value.toLowerCase();
+    function rolarDepartamentos(distancia) {
+      const container = document.getElementById('deptScroll');
+      container.scrollBy({ left: distancia, behavior: 'smooth' });
+    }
 
-      const filtered = products.filter(p => {
-        const matchesTab = currentTab === 'all' || p.top;
-        const matchesQuery = p.name.toLowerCase().includes(query);
-        return matchesTab && matchesQuery;
+    function filtrarDepartamento(dept) {
+      somenteFavoritos = false;
+      departamentoAtual = dept;
+
+      // Destaque visual na bolinha selecionada
+      document.querySelectorAll('.dept-item').forEach(btn => {
+        const circle = btn.querySelector('.dept-circle');
+        if (btn.dataset.dept === dept) {
+          circle.classList.add('ring-4', 'ring-white', 'scale-105');
+        } else {
+          circle.classList.remove('ring-4', 'ring-white', 'scale-105');
+        }
       });
 
-      grid.innerHTML = filtered.map(p => `
-        <div class="product-card">
-          <div>
-            <div class="product-img-box">
-              <!-- Substitua o texto abaixo pela tag <img src="sua-imagem.png"> -->
-              <span style="font-weight:800; color:#bbb; font-size:13px;">FOTO DO PRODUTO</span>
-              <button class="add-btn" onclick="addToCart(${p.id})" title="Adicionar ao orçamento">+</button>
-            </div>
-            <div class="product-title">${p.name}</div>
-            <span class="badge">${p.badge}</span>
-            <div class="meta">${p.sold}  ★ ${p.rating}</div>
-          </div>
-          <div class="price-row">
-            <span class="price">${formatBRL(p.price)}</span>
-            <span class="old-price">${formatBRL(p.oldPrice)}</span>
-          </div>
-        </div>
-      `).join('');
-    }
+      const badge = document.getElementById('filtroBadge');
+      const filtroNome = document.getElementById('filtroNome');
+      const titulo = document.getElementById('vitrineTitulo');
 
-    function setTab(tab, btn) {
-      currentTab = tab;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProducts();
-    }
-
-    function filterProducts() {
-      renderProducts();
-    }
-
-    function addToCart(id) {
-      const product = products.find(p => p.id === id);
-      const existing = cart.find(item => item.id === id);
-      if (existing) {
-        existing.qty += 1;
+      if (dept === 'Todos') {
+        badge.classList.add('hidden');
+        badge.classList.remove('inline-flex');
+        titulo.textContent = 'Destaques da Vitrine';
       } else {
-        cart.push({ ...product, qty: 1 });
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+        filtroNome.textContent = dept;
+        titulo.textContent = dept === 'Ofertas' ? 'Ofertas Imperdíveis' : `Departamento: ${dept}`;
       }
-      renderCart();
+
+      aplicarFiltros();
     }
 
-    function removeFromCart(id) {
-      cart = cart.filter(item => item.id !== id);
-      renderCart();
+    function filtrarFavoritos() {
+      somenteFavoritos = !somenteFavoritos;
+      const titulo = document.getElementById('vitrineTitulo');
+      titulo.textContent = somenteFavoritos ? 'Meus Produtos Favoritos' : 'Destaques da Vitrine';
+      aplicarFiltros();
     }
 
-    function renderCart() {
-      const container = document.getElementById('cartContainer');
-      const btn = document.getElementById('checkoutBtn');
+    function aplicarFiltros() {
+      const termo = document.getElementById('searchInput').value.toLowerCase().trim();
+      const ordem = document.getElementById('sortSelect').value;
 
-      if (cart.length === 0) {
-        container.innerHTML = `<div class="empty-cart">Carrinho vazio? Adicione os cabos ao lado.</div>`;
-        btn.disabled = true;
-        btn.textContent = `Finalizar Pedido R$ 0,00`;
+      let lista = produtos.filter(p => {
+        const matchDept =
+          departamentoAtual === 'Todos' ||
+          (departamentoAtual === 'Ofertas' && p.oferta) ||
+          p.departamento === departamentoAtual;
+
+        const matchBusca =
+          !termo ||
+          p.nome.toLowerCase().includes(termo) ||
+          p.departamento.toLowerCase().includes(termo);
+
+        const matchFav = !somenteFavoritos || favoritos.includes(p.id);
+
+        return matchDept && matchBusca && matchFav;
+      });
+
+      if (ordem === 'menor') {
+        lista.sort((a, b) => a.preco - b.preco);
+      } else if (ordem === 'maior') {
+        lista.sort((a, b) => b.preco - a.preco);
+      }
+
+      renderizarProdutos(lista);
+    }
+
+    function renderizarProdutos(lista) {
+      const grid = document.getElementById('produtosGrid');
+      const empty = document.getElementById('emptyState');
+      const subtitulo = document.getElementById('vitrineSubtitulo');
+
+      subtitulo.textContent = `${lista.length} ${lista.length === 1 ? 'item encontrado' : 'itens encontrados'}`;
+
+      if (lista.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
         return;
       }
 
-      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
-      btn.disabled = false;
-      btn.textContent = `Enviar WhatsApp (${formatBRL(total)})`;
+      empty.classList.add('hidden');
+      grid.innerHTML = lista.map(prod => {
+        const isFav = favoritos.includes(prod.id);
+        return `
+          <article class="product-card bg-white rounded-3xl border border-roseBlush/80 overflow-hidden flex flex-col justify-between relative">
+            <!-- Selo Desconto e Favorito -->
+            <div class="relative">
+              <span class="absolute top-3 left-3 bg-roseDeep text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs">
+                ${prod.desconto}
+              </span>
+              <button
+                onclick="toggleFavorito(${prod.id})"
+                aria-label="Favoritar"
+                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-roseDeep shadow-xs flex items-center justify-center transition"
+              >
+                <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+              </button>
+              <img
+                src="${prod.imagem}"
+                alt="${prod.nome}"
+                class="w-full h-52 object-cover bg-roseSoft"
+              />
+            </div>
 
-      container.innerHTML = `
-        <ul class="cart-items">
-          ${cart.map(item => `
-            <li class="cart-item">
-              <span><strong>${item.qty}x</strong> ${item.name}</span>
-              <button class="remove-item" onclick="removeFromCart(${item.id})">✕</button>
-            </li>
-          `).join('')}
-        </ul>
-      `;
+            <!-- Conteúdo -->
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-roseDeep">${prod.departamento}</span>
+                <h3 class="text-sm font-semibold text-stone-800 mt-1 line-clamp-2 leading-snug">
+                  ${prod.nome}
+                </h3>
+              </div>
+
+              <div class="mt-4">
+                <span class="text-xs text-stone-400 line-through block">${formatarMoeda(prod.precoAntigo)}</span>
+                <div class="flex items-baseline gap-1.5">
+                  <span class="text-xl font-bold text-wineDark">${formatarMoeda(prod.preco)}</span>
+                  <span class="text-[11px] text-emerald-600 font-semibold">no Pix</span>
+                </div>
+                <span class="text-[11px] text-stone-500 block mt-0.5">${prod.parcelas}</span>
+
+                <button
+                  onclick="adicionarSacola(${prod.id})"
+                  class="mt-3.5 w-full bg-roseDeep hover:bg-wineDark text-white font-semibold py-2.5 px-4 rounded-full text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-xs"
+                >
+                  <i class="fa-solid fa-bag-shopping"></i> Adicionar à Sacola
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    function sendWhatsApp() {
-      const phone = "5511999999999"; // Coloque seu número com DDD aqui
-      const lines = cart.map(i => `• ${i.qty}x ${i.name} - ${formatBRL(i.price * i.qty)}`).join('%0A');
-      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
-      const msg = `Olá! Gostaria de fazer um pedido na *Pro Cabos Elétricos*:%0A%0A${lines}%0A%0A*Total:* ${formatBRL(total)}`;
-      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+    function toggleFavorito(id) {
+      if (favoritos.includes(id)) {
+        favoritos = favoritos.filter(item => item !== id);
+        mostrarToast('Removido dos favoritos');
+      } else {
+        favoritos.push(id);
+        mostrarToast('Salvo nos seus favoritos!');
+      }
+      const badge = document.getElementById('favCount');
+      badge.textContent = favoritos.length;
+      badge.classList.toggle('hidden', favoritos.length === 0);
+      aplicarFiltros();
     }
 
-    renderProducts();
+    function adicionarSacola(id) {
+      const prod = produtos.find(p => p.id === id);
+      if (!prod) return;
+
+      const existente = sacola.find(item => item.id === id);
+      if (existente) {
+        existente.qtd += 1;
+      } else {
+        sacola.push({ ...prod, qtd: 1 });
+      }
+
+      atualizarContadorSacola();
+      mostrarToast(`"${prod.nome}" entrou na sacola!`);
+    }
+
+    function alterarQtdSacola(id, delta) {
+      const item = sacola.find(i => i.id === id);
+      if (!item) return;
+      item.qtd += delta;
+      if (item.qtd <= 0) {
+        sacola = sacola.filter(i => i.id !== id);
+      }
+      atualizarContadorSacola();
+      renderizarSacola();
+    }
+
+    function atualizarContadorSacola() {
+      const totalItens = sacola.reduce((acc, item) => acc + item.qtd, 0);
+      document.getElementById('cartCount').textContent = totalItens;
+    }
+
+    function abrirSacola() {
+      renderizarSacola();
+      document.getElementById('sacolaModal').classList.remove('hidden');
+    }
+
+    function fecharSacola() {
+      document.getElementById('sacolaModal').classList.add('hidden');
+    }
+
+    function renderizarSacola() {
+      const lista = document.getElementById('sacolaLista');
+      const totalEl = document.getElementById('sacolaTotal');
+
+      if (sacola.length === 0) {
+        lista.innerHTML = `
+          <div class="text-center py-12 text-stone-400">
+            <i class="fa-solid fa-bag-shopping text-4xl text-roseBlush mb-3"></i>
+            <p class="text-sm font-medium text-stone-600">Sua sacola está vazia</p>
+            <p class="text-xs mt-1">Escolha itens lindos na vitrine para montar seu pedido.</p>
+          </div>
+        `;
+        totalEl.textContent = 'R$ 0,00';
+        return;
+      }
+
+      let soma = 0;
+      lista.innerHTML = sacola.map(item => {
+        soma += item.preco * item.qtd;
+        return `
+          <div class="flex items-center gap-3 bg-roseSoft/60 p-3 rounded-2xl border border-roseBlush">
+            <img src="${item.imagem}" alt="${item.nome}" class="w-16 h-16 rounded-xl object-cover bg-white shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h4 class="text-xs font-semibold text-stone-800 truncate">${item.nome}</h4>
+              <span class="text-sm font-bold text-wineDark block mt-0.5">${formatarMoeda(item.preco)}</span>
+              <div class="flex items-center gap-2 mt-1.5">
+                <button onclick="alterarQtdSacola(${item.id}, -1)" class="w-6 h-6 rounded-full bg-white border border-roseBlush text-wineDark text-xs font-bold">-</button>
+                <span class="text-xs font-semibold">${item.qtd}</span>
+                <button onclick="alterarQtdSacola(${item.id}, 1)" class="w-6 h-6 rounded-full bg-white border border-roseBlush text-wineDark text-xs font-bold">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = formatarMoeda(soma);
+    }
+
+    function finalizarWhatsApp() {
+      if (sacola.length === 0) {
+        mostrarToast('Adicione pelo menos 1 produto antes de finalizar.');
+        return;
+      }
+      let mensagem = 'Olá! Gostaria de fazer este pedido na *Dalvileni Casa & Enxoval*:%0A%0A';
+      let total = 0;
+      sacola.forEach(item => {
+        const sub = item.preco * item.qtd;
+        total += sub;
+        mensagem += `• ${item.qtd}x ${item.nome} — ${formatarMoeda(sub)}%0A`;
+      });
+      mensagem += `%0A*Total estimado:* ${formatarMoeda(total)}`;
+      window.open(`https://wa.me/5511999999999?text=${mensagem}`, '_blank');
+    }
+
+    function abrirModalCep() {
+      document.getElementById('cepModal').classList.remove('hidden');
+    }
+
+    function fecharModalCep() {
+      document.getElementById('cepModal').classList.add('hidden');
+    }
+
+    function salvarCep() {
+      const val = document.getElementById('cepInput').value.trim();
+      if (val.length < 8) {
+        mostrarToast('Digite um CEP válido.');
+        return;
+      }
+      document.getElementById('cepTexto').textContent = val;
+      fecharModalCep();
+      mostrarToast('CEP atualizado! Frete grátis disponível.');
+    }
+
+    function mostrarToast(texto) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = texto;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    // Inicializa vitrine
+    window.addEventListener('DOMContentLoaded', () => {
+      aplicarFiltros();
+    });
   </script>
 </body>
 </html>
